@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>jhej106</title>
+
+  <style>
+    /* ====================================================== */
+    /* BAREVNÁ PALETA                                         */
+    /* ====================================================== */
+    :root {
+      --pozadi: #fafafa;
+      --karta: #ffffff;
+      --text-hlavni: #111111;
+      --text-bezny: #444444;
+      --text-jemny: #737373;
+      --linka: #e5e5e5;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--pozadi);
+      color: var(--text-hlavni);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 19px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .obal {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ====================================================== */
+    /* HORNÍ NAVIGACE                                         */
+    /* ====================================================== */
+    .navigace {
+      position: sticky;
+      top: 0;
+      background-color: rgba(250, 250, 250, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--linka);
+      z-index: 10;
+    }
+
+    .navigace-vnitrek {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .menu {
+      display: flex;
+      gap: 24px;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: var(--text-jemny);
+      transition: color 0.2s ease;
+    }
+
+    .menu a:hover {
+      color: var(--text-hlavni);
+    }
+
+    /* ====================================================== */
+    /* ÚVODNÍ OBRAZOVKA                                       */
+    /* ====================================================== */
+    .uvod {
+      min-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 64px 0;
+    }
+
+    .stitek-mono {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--text-jemny);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin: 0 0 18px 0;
+    }
+
+    .uvod h1 {
+      font-size: clamp(3.6rem, 11vw, 7.5rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      margin: 0 0 28px 0;
+    }
+
+    .uvod-podnadpis {
+      font-size: clamp(1.2rem, 2.3vw, 1.5rem);
+      color: var(--text-bezny);
+      max-width: 600px;
+      margin: 0 0 40px 0;
+      line-height: 1.55;
+    }
+
+    /* TADY SI TO UPRAVÍŠ SÁM (viz návod pod kódem) */
+    .sipka-dolu {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--text-jemny);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .sipka-dolu:hover {
+      color: var(--text-hlavni);
+      transform: translateY(3px);
+    }
+
+    /* ====================================================== */
+    /* SEKCE A CIK-CAK ROZLOŽENÍ                              */
+    /* ====================================================== */
+    section {
+      padding: 96px 0;
+      border-top: 1px solid var(--linka);
+    }
+
+    .hlavicka-sekce {
+      margin-bottom: 56px;
+    }
+
+    .hlavicka-sekce h2 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      letter-spacing: -0.03em;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .cik-cak {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+      margin-bottom: 96px;
+    }
+
+    .cik-cak:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .text-blok h3 {
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      margin: 0 0 16px 0;
+    }
+
+    .text-blok p {
+      color: var(--text-bezny);
+      margin: 0;
+    }
+
+    /* Zaoblená fotka bez zbytečného obalu navíc */
+    .fotka-karta {
+      margin: 0;
+    }
+
+    .fotka-karta img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 20px;
+      border: 1px solid var(--linka);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    }
+
+    .fotka-popisek {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--text-jemny);
+      margin-top: 12px;
+    }
+
+    /* Čistý řádkový přehled místo obřích bublin */
+    .rychly-prehled {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      margin: 72px 0 0 0;
+      border-top: 1px solid var(--linka);
+    }
+
+    .rychly-prehled dt,
+    .rychly-prehled dd {
+      margin: 0;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--linka);
+    }
+
+    .rychly-prehled dt {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--text-jemny);
+      text-transform: uppercase;
+    }
+
+    .rychly-prehled dd {
+      color: var(--text-hlavni);
+    }
+
+    /* ====================================================== */
+    /* PROJEKT (CENOVÝ KOMPAS) – klidný, nezvedá se           */
+    /* ====================================================== */
+    .projekt-karta {
+      background-color: var(--karta);
+      border: 1px solid var(--linka);
+      border-radius: 22px;
+      padding: 40px;
+      margin-bottom: 24px;
+    }
+
+    .projekt-karta h3 {
+      font-size: 1.85rem;
+      letter-spacing: -0.03em;
+      margin: 0 0 6px 0;
+    }
+
+    /* Normální text pro technologie pod nadpisem (bez bublin) */
+    .projekt-tech {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      color: var(--text-jemny);
+      margin: 0 0 22px 0;
+    }
+
+    .projekt-popis {
+      color: var(--text-bezny);
+      max-width: 680px;
+      margin: 0 0 28px 0;
+    }
+
+    .tlacitko {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--text-hlavni);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      padding: 13px 22px;
+      border-radius: 12px;
+      transition: background-color 0.2s ease;
+    }
+
+    .tlacitko:hover {
+      background-color: #333333;
+    }
+
+    /* ====================================================== */
+    /* KONTAKTY (statické ikony, včetně nehybného Ricka)      */
+    /* ====================================================== */
+    .kontakty-intro {
+      color: var(--text-bezny);
+      max-width: 620px;
+      margin: 0 0 36px 0;
+    }
+
+    .kontakty-rada {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .kontakt-tlacitko {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background-color: var(--karta);
+      color: var(--text-hlavni);
+      border: 1px solid var(--linka);
+      border-radius: 14px;
+      padding: 14px 20px;
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .kontakt-tlacitko:hover {
+      background-color: var(--text-hlavni);
+      color: #ffffff;
+      border-color: var(--text-hlavni);
+    }
+
+    .kontakt-tlacitko svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    /* ====================================================== */
+    /* PATIČKA                                                */
+    /* ====================================================== */
+    footer {
+      border-top: 1px solid var(--linka);
+      padding: 36px 0 56px 0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--text-jemny);
+    }
+
+    /* ====================================================== */
+    /* PŘIZPŮSOBENÍ PRO MOBIL                                 */
+    /* ====================================================== */
+    @media (max-width: 760px) {
+      body {
+        font-size: 17px;
+      }
+
+      section {
+        padding: 68px 0;
+      }
+
+      .cik-cak {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        margin-bottom: 64px;
+      }
+
+      .cik-cak.obraceny .fotka-karta {
+        order: 2;
+      }
+
+      .rychly-prehled {
+        grid-template-columns: 1fr;
+        margin-top: 48px;
+      }
+
+      .rychly-prehled dt {
+        border-bottom: none;
+        padding-bottom: 4px;
+      }
+
+      .rychly-prehled dd {
+        padding-top: 0;
+      }
+
+      .projekt-karta {
+        padding: 28px 24px;
+      }
+
+      .menu {
+        gap: 16px;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- horní lišta -->
+  <header class="navigace">
+    <nav class="navigace-vnitrek">
+      <a href="#" class="logo">jhej106</a>
+      <div class="menu">
+        <a href="#o-mne">01 O mně</a>
+        <a href="#projekty">02 Projekty</a>
+        <a href="#kontakty">03 Kontakty</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="obal">
+
+    <!-- úvod -->
+    <div class="uvod">
+      <p class="stitek-mono">// osobní stránka &amp; projekty</p>
+      <h1>jhej106</h1>
+
+      <!-- "mám mnoho jmen" -->
+      <p class="uvod-podnadpis">
+        Budoucí praktický ajťák, student ze Smíchovský střední
+      </p>
+
+      <a href="#o-mne" class="sipka-dolu">↓ scrolluj níž</a>
+    </div>
+
+    <!-- sekce 1 o mně -->
+    <section id="o-mne">
+      <div class="hlavicka-sekce">
+        <p class="stitek-mono">01 / O mně</p>
+        <h2>Kdo sedí za klávesnicí</h2>
+      </div>
+
+      <!-- řádek 1 -->
+      <div class="cik-cak">
+        <div class="text-blok">
+          <h3>Praktické IT místo 24/7 teorie</h3>
+          <p>
+            Baví mě praktické IT, hardware a programování. Mám rád, když věci fungují a řeší konkrétní problémy. Když zrovna neprogramuju, tak buďto hraju hry, čtu anebo s gemini dělám random apky
+          </p>
+        </div>
+
+        <figure class="fotka-karta">
+          <!-- ZDE DOPLŇ: První fotka ve složce img/foto1.jpg -->
+          <img src="img/foto1.jpg" alt="Moje první fotka">
+          <figcaption class="fotka-popisek">01.jpg — v akci</figcaption>
+        </figure>
+      </div>
+
+      <!-- řádek 2 -->
+      <div class="cik-cak obraceny">
+        <figure class="fotka-karta">
+          <!-- ZDE DOPLŇ: Druhá fotka ve složce img/foto2.jpg -->
+          <img src="img/foto2.jpg" alt="Moje druhá fotka ze Smíchovské střední">
+          <figcaption class="fotka-popisek">02.jpg — SSPŠ, Praha 5</figcaption>
+        </figure>
+
+        <div class="text-blok">
+          <h3>Smíchovská střední (SSPŠ)</h3>
+          <p>
+            Studuju informační technologie na Smíchovské střední průmyslové škole
+            a gymnáziu. Od síťových kabelů a základů elektrotechniky přes programování
+            až po vlastní školní a mimoškolní projekty.
+          </p>
+        </div>
+      </div>
+
+      <!-- fun facty -->
+      <dl class="rychly-prehled">
+        <dt>Škola</dt>
+        <dd>IT na SSPŠ v Praze</dd>
+
+        <dt>Aktuálně dělám</dt>
+        <dd>Cenový Kompas</dd>
+
+        <dt>Co mě baví</dt>
+        <dd>Praktické IT, hardware, někdy vibecoding</dd>
+      </dl>
+    </section>
+
+    <!-- sekce 2 moje projekty -->
+    <section id="projekty">
+      <div class="hlavicka-sekce">
+        <p class="stitek-mono">02 / Projekty</p>
+        <h2>Na čem dělám</h2>
+      </div>
+
+      <!-- začátek projektového templatu -->
+      <article class="projekt-karta">
+        <h3>Cenový Kompas</h3>
+
+        <!-- Normální text -->
+        <p class="projekt-tech">Open-source · PWA · Python</p>
+
+        <!-- Popis projektu -->
+        <p class="projekt-popis">
+          Open-source webová aplikace, která automaticky skenuje slevy z obchodních letáků
+          a hlídá ceny za tebe. Žádné ruční listování v papírech – jen rychlý přehled
+          toho, co se opravdu vyplatí koupit, včetně statistik.
+        </p>
+
+        <!-- GitHub repozitář -->
+        <a href="https://github.com/jhej106/cenovy-kompas" target="_blank" rel="noopener noreferrer" class="tlacitko">
+          Zobrazit kód na GitHubu →
+        </a>
+      </article>
+      <!-- konec projektovýho templatu -->
+    </section>
+
+    <!-- sekce 3 kontakty -->
+    <section id="kontakty">
+      <div class="hlavicka-sekce">
+        <p class="stitek-mono">03 / Kontakty</p>
+        <h2>Dočetl jsi to až sem?</h2>
+      </div>
+
+      <!-- vtipná hláška nad kontaktama -->
+      <p class="kontakty-intro">
+        Tady můžeš prozkoumat můj kód, přispět mi na kafe a součástky,
+        napsat starý dobrý e-mail — nebo zkusit to poslední tlačítko,
+        které rozhodně není rickroll.
+      </p>
+
+      <div class="kontakty-rada">
+
+        <!-- můj GitHub -->
+        <a href="https://github.com/jhej106" target="_blank" rel="noopener noreferrer" class="kontakt-tlacitko" title="Tady bydlí můj kód (a pár schovaných bugů)">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <!-- Liberapay -->
+        <a href="https://liberapay.com/jhej106" target="_blank" rel="noopener noreferrer" class="kontakt-tlacitko" title="Dobrovolné výpalné na kafe a hardware">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.5 6.8 7.8 16.2c-.2 1 .4 1.6 1.4 1.6h2.1"/>
+            <path d="M13.6 17.8 14.9 11c1-.7 2.8-.4 2.5 1.5-.3 1.8-2 2.1-3.1 1.6"/>
+          </svg>
+          <span>Liberapay</span>
+        </a>
+
+        <!-- E-mail -->
+        <a href="mailto:jhej106@gmail.com" class="kontakt-tlacitko" title="Stará dobrá pošta bez algoritmů">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="M2 6l10 7 10-7"/>
+          </svg>
+          <span>E-mail</span>
+        </a>
+
+        <!-- Statická silueta Ricka Astleyho vedoucí na Rick Roll -->
+        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer" class="kontakt-tlacitko" title="Rozhodně ne Rick Roll" aria-label="Tajný odkaz">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="5.2" r="2" fill="currentColor" stroke="none"/>
+            <path d="M10.2 3.7c1-1.3 3.1-1.3 4-.2" stroke-width="1.5"/>
+            <path d="M9.6 9.2h4.8l-.7 6h-3.4z" fill="currentColor"/>
+            <path d="M9.5 9.8 6.2 11.5 7.5 8.5"/>
+            <path d="M14.5 9.8 17.8 11.5 16.5 14"/>
+            <path d="M10.7 15.5 9 20.5"/>
+            <path d="M13.3 15.5 15.2 20.5"/>
+          </svg>
+          <span>Tajné</span>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- footer -->
+  <footer class="obal">
+    <span>jhej106</span>
+    <span>Čisté HTML &amp; CSS · z většiny s pomocí gemini neon</span>
+  </footer>
+
+</body>
+</html>
