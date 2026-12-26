@@ -20,7 +20,19 @@
       --text-bezny: #444444;
       --text-jemny: #737373;
       --linka: #e5e5e5;
+      --nav-pozadi: rgba(250, 250, 250, 0.88);
       --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    body.dark {
+      --pozadi: #111111;
+      --karta: #1a1a1a;
+      --text-hlavni: #f5f5f5;
+      --text-bezny: #b8b8b8;
+      --text-jemny: #8a8a8a;
+      --linka: #2a2a2a;
+      --nav-pozadi: rgba(17, 17, 17, 0.88);
+      color-scheme: dark;
     }
 
     * {
@@ -39,6 +51,7 @@
       font-size: 19px;
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     a {
@@ -57,7 +70,7 @@
     .navigace {
       position: sticky;
       top: 0;
-      background-color: rgba(250, 250, 250, 0.88);
+      background-color: var(--nav-pozadi);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--linka);
       z-index: 10;
@@ -83,6 +96,7 @@
 
     .menu {
       display: flex;
+      align-items: center;
       gap: 24px;
       font-family: var(--mono);
       font-size: 0.85rem;
@@ -97,6 +111,29 @@
 
     .menu a:hover {
       color: var(--text-hlavni);
+    }
+
+    .motiv-tlacitko {
+      background: none;
+      border: 1px solid var(--linka);
+      border-radius: 8px;
+      color: var(--text-hlavni);
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      padding: 0;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .motiv-tlacitko:hover {
+      background-color: var(--karta);
+      border-color: var(--text-jemny);
     }
 
     /* ====================================================== */
@@ -277,17 +314,17 @@
       align-items: center;
       gap: 10px;
       background-color: var(--text-hlavni);
-      color: #ffffff;
+      color: var(--pozadi);
       text-decoration: none;
       font-family: var(--mono);
       font-size: 0.9rem;
       padding: 13px 22px;
       border-radius: 12px;
-      transition: background-color 0.2s ease;
+      transition: opacity 0.2s ease, background-color 0.2s ease;
     }
 
     .tlacitko:hover {
-      background-color: #333333;
+      opacity: 0.85;
     }
 
     /* ====================================================== */
@@ -322,7 +359,7 @@
 
     .kontakt-tlacitko:hover {
       background-color: var(--text-hlavni);
-      color: #ffffff;
+      color: var(--pozadi);
       border-color: var(--text-hlavni);
     }
 
@@ -398,6 +435,12 @@
         gap: 12px;
         font-size: 0.75rem;
       }
+
+      .motiv-tlacitko {
+        width: 28px;
+        height: 28px;
+        font-size: 0.9rem;
+      }
     }
   </style>
 </head>
@@ -411,6 +454,7 @@
         <a href="#o-mne">01 O mně</a>
         <a href="#projekty">02 Projekty</a>
         <a href="#kontakty">03 Kontakty</a>
+        <button id="prepni-motiv" class="motiv-tlacitko" type="button" aria-label="Přepnout tmavý režim" title="Přepnout tmavý režim">☾</button>
       </div>
     </nav>
   </header>
@@ -580,6 +624,21 @@
     <span>jhej106</span>
     <span>Čisté HTML &amp; CSS · z většiny s pomocí gemini neon</span>
   </footer>
+
+  <script>
+    const tlacitko = document.getElementById('prepni-motiv');
+
+    if (localStorage.getItem('motiv') === 'dark') {
+      document.body.classList.add('dark');
+      tlacitko.textContent = '☼';
+    }
+
+    tlacitko.addEventListener('click', () => {
+      const jeDark = document.body.classList.toggle('dark');
+      tlacitko.textContent = jeDark ? '☼' : '☾';
+      localStorage.setItem('motiv', jeDark ? 'dark' : 'light');
+    });
+  </script>
 
 </body>
 </html>
